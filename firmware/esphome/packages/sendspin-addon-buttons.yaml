@@ -1,0 +1,65 @@
+# ====================================================================================
+# Four button inputs to control basic player actions: vol up / down, prev / next track
+# ====================================================================================
+# Requires substitutions:
+#   - button_btn_1
+#   - button_btn_2
+#   - button_btn_3
+#   - button_btn_4
+# ====================================================================================
+
+binary_sensor:
+
+  - platform: gpio
+    pin:
+      number: ${button_btn_2}
+      mode: INPUT_PULLUP
+      inverted: true
+    id: next_button
+    on_press:
+      - logger.log: "Next track pressed"
+      - media_player.next:
+          id: external_media_player
+
+  - platform: gpio
+    pin:
+      number: ${button_btn_4}
+      mode: INPUT_PULLUP
+      inverted: true
+    id: prev_button
+    on_press:
+      - logger.log: "Previous track pressed"
+      - media_player.previous:
+          id: external_media_player
+
+  - platform: gpio
+    pin:
+      number: ${button_btn_3}
+      mode: INPUT_PULLUP
+      inverted: true
+    id: vol_up_button
+    on_press:
+      - lambda: |-
+          float new_vol = id(current_volume) + 0.05f;
+          if (new_vol > 1.0f) 
+            new_vol = 1.0f;
+          id(current_volume) = new_vol;
+      - media_player.volume_set:
+          id: external_media_player
+          volume: !lambda "return id(current_volume);"
+
+  - platform: gpio
+    pin:
+      number: ${button_btn_1}
+      mode: INPUT_PULLUP
+      inverted: true
+    id: vol_down_button
+    on_press:
+      - lambda: |-
+          float new_vol = id(current_volume) - 0.05f;
+          if (new_vol < 0.0f)
+            new_vol = 0.0f;
+          id(current_volume) = new_vol;
+      - media_player.volume_set:
+          id: external_media_player
+          volume: !lambda "return id(current_volume);"

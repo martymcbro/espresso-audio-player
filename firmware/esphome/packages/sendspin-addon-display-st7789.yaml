@@ -188,7 +188,7 @@ sensor:
 
 image:
   - platform: file
-    file: https://raw.githubusercontent.com/RealDeco/xiaozhi-esphome/main/images/HA-character/240x240/playing.png
+    file: https://raw.githubusercontent.com/martymcbro/espresso-audio-player/main/images/espresso-one/240x240/playing.png
     id: fallback_playing_image
     resize: 170x170
     type: RGB565

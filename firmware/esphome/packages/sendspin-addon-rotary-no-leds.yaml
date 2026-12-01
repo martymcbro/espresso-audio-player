@@ -1,0 +1,72 @@
+# ================== based on tmuWolverine project: 
+# https://github.com/TemuWolverine/LouderESP32_Case_And_Firmware
+
+sensor:
+  - id: !extend rotary_dial
+
+    on_clockwise:
+      - lambda: |-
+          float new_vol = id(current_volume) + 0.05f;
+          if (new_vol > 1.0f)
+            new_vol = 1.0f;
+          id(current_volume) = new_vol;
+      - media_player.volume_set:
+          id: external_media_player
+          volume: !lambda "return id(current_volume);"
+
+    on_anticlockwise:
+      - lambda: |-
+          float new_vol = id(current_volume) - 0.05f;
+          if (new_vol < 0.0f)
+            new_vol = 0.0f;
+          id(current_volume) = new_vol;
+      - media_player.volume_set:
+          id: external_media_player
+          volume: !lambda "return id(current_volume);"
+
+  - platform: template
+    id: media_player_volume_sync
+    internal: true
+    update_interval: 100ms
+    accuracy_decimals: 2
+
+    lambda: |-
+      return id(external_media_player).volume;
+
+    filters:
+      - delta: 0.001
+
+    on_value:
+      then:
+        - lambda: |-
+            id(current_volume) = x;
+
+# ============================================================
+# Rotary encoder button: 
+#   Single Click: Play/Pause
+#   Double Click: Next Track
+# ============================================================
+
+binary_sensor:
+  - id: !extend rotary_btn
+
+    filters:
+      - delayed_on_off: 20ms
+
+    on_multi_click:
+    - timing:
+        - ON for at most 1s
+        - OFF for at most 1s
+        - ON for at most 1s
+        - OFF for at least 0.2s
+      then:
+        - media_player.next:
+            id: external_media_player
+        - logger.log: "Double-Clicked"
+    - timing:
+        - ON for at most 1s
+        - OFF for at least 0.5s
+      then:
+        - media_player.toggle:
+            id: external_media_player
+        - logger.log: "Single-Clicked"

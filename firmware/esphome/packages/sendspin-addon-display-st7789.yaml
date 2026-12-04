@@ -17,13 +17,14 @@ esphome:
     priority: -100
     then:
       - script.execute: update_weather_display
-      - lvgl.page.show: idle_page
+      - lvgl.page.show: boot_splash_page
 
 api:
   on_client_connected:
     - delay: 5s
     - script.execute: update_weather_display
     - script.execute: fetch_daily_forecast
+    - lvgl.page.show: idle_page
 
 time:
   - platform: homeassistant
@@ -187,6 +188,13 @@ sensor:
       - script.execute: update_weather_display
 
 image:
+  - platform: file
+    file: https://raw.githubusercontent.com/martymcbro/espresso-audio-player/main/images/espresso-one/320x170/splash.png
+    id: boot_splash_image
+    resize: 320x170
+    type: RGB565
+    dither: NONE
+
   - platform: file
     file: https://raw.githubusercontent.com/martymcbro/espresso-audio-player/main/images/espresso-one/240x240/playing.png
     id: fallback_playing_image
@@ -638,6 +646,20 @@ lvgl:
         - sendspin.image.transition_finished: album_slot
 
   pages:
+    - id: boot_splash_page
+      bg_color: 0x000000
+      widgets:
+        - image:
+            id: boot_splash_art
+            align: TOP_LEFT
+            x: 0
+            y: 0
+            src: boot_splash_image
+            width: 320
+            height: 170
+            antialias: false
+            clickable: false
+
     - id: boot_sound_page
       bg_color: 0x000000
       widgets:

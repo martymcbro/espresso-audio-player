@@ -1,0 +1,162 @@
+
+# =================================================================
+# Espresso One Audio Player - Sendspin Configuration
+# =================================================================
+# https://github.com/martymcbro/espresso-audio-player 
+# =================================================================
+# ESP32 audio player with PCM5102A or ES9018K2M DAC, OLED and color
+# display options, rotary encoder and control button options
+# Firmware with Sendspin support for synchronized multi-room audio
+# =================================================================
+# based on sonocotta's work:
+# https://github.com/sonocotta/esp32-audio-dock
+# =================================================================
+
+substitutions:
+  name: espresso-one
+  friendly_name: Espresso One
+  task_stack_in_psram: "true"
+  
+  # Bits per sample for I2S DAC
+  # PCM201A: 16bit
+  # ES9018K2M: 32bit
+  bits_per_sample: 16bit
+  
+  # Home Assistant weather entity for weather on ST7789 color display
+  ha_weather_entity: weather.forecast_home
+
+  # ===== Board-Specific Pinouts =====
+  # I2S audio pins
+  i2s_lrclk_pin: GPIO13
+  i2s_bclk_pin: GPIO11
+  i2s_dout_pin: GPIO12
+
+  # RGB LED
+  rgb_led_pin: GPIO48
+  num_leds: 1
+
+  # SPI pins (for display)
+  spi_clk_pin: GPIO4
+  spi_mosi_pin: GPIO5
+  #spi_miso_pin: GPIO13
+
+  # IR Receiver
+  ir_rx_pin: GPIO10
+
+  # Display control pins
+  display_cs_pin: GPIO8
+  display_dc_pin: GPIO6
+  display_reset_pin: GPIO7
+  display_backlight_pin: GPIO9
+
+  # Rotary Encoder
+  rotary_pin_a: GPIO1
+  rotary_pin_b: GPIO2
+  rotary_btn_pin: GPIO42
+
+  # Buttons
+  button_btn_1: GPIO41
+  button_btn_2: GPIO40
+  button_btn_3: GPIO39
+  button_btn_4: GPIO38
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  min_version: 2026.11.0
+  name_add_mac_suffix: false
+
+esp32:
+  variant: ESP32S3
+  flash_size: 16MB
+  flash_mode: dio
+  cpu_frequency: 240MHz
+  framework:
+    type: esp-idf
+    version: recommended
+    advanced:
+      # Keep only the generic SPI flash driver. ESP-IDF otherwise links one
+      # driver per vendor (gd, issi, mxic, winbond, boya, th) and uses just the
+      # one matching the flash ID, so the rest are idle: ~1KB IRAM on the ESP32,
+      # ~2-3KB on the ESP32-S3, plus 124B DRAM each. Safe here because every
+      # board runs flash in dio mode, where the generic driver handles any chip;
+      # the vendor drivers only matter for qio/qout or flash above 16MB.
+      flash_chip: generic
+    sdkconfig_options:
+      CONFIG_ESP32S3_DATA_CACHE_64KB: "y"
+      CONFIG_ESP32S3_DATA_CACHE_LINE_64B: "y"
+      CONFIG_ESP32S3_INSTRUCTION_CACHE_32KB: "y"
+      # Moves instructions and read only data from flash into PSRAM on boot.
+      # Both enabled allows instructions to execute while a flash operation is in progress without needing to be placed in IRAM.
+      # Considerably speeds up mWW at the cost of using more PSRAM.
+      CONFIG_SPIRAM_RODATA: "y"
+      CONFIG_SPIRAM_FETCH_INSTRUCTIONS: "y"
+      CONFIG_BT_ALLOCATION_FROM_SPIRAM_FIRST: "y"
+      CONFIG_BT_BLE_DYNAMIC_ENV_MEMORY: "y"
+      CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC: "y"
+      CONFIG_MBEDTLS_SSL_PROTO_TLS1_3: "y" 
+
+logger:
+  # Compiled with DEBUG so the "Log Level" select can raise it at runtime;
+  # starts at INFO on every boot.
+  level: DEBUG
+  initial_level: INFO
+
+api:
+  # Don't reboot when no Home Assistant client is connected: players used
+  # only with Music Assistant (Sendspin) never have one.
+  reboot_timeout: 0s
+
+ota:
+  - platform: esphome
+    id: ota_esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+psram:
+  mode: octal
+  speed: 80MHz
+  ignore_not_found: false
+
+network:
+  enable_ipv6: true
+
+# ===== Packages =====
+packages:
+  audio_dock_remote:
+    url: https://github.com/martymcbro/esp32-audio-dock
+    ref: main
+    files:
+      - firmware/esphome/packages/audio.yaml
+      - firmware/esphome/packages/sendspin.yaml
+      - firmware/esphome/packages/light.yaml
+      #- firmware/esphome/packages/ir-receiver.yaml
+      - firmware/esphome/packages/monitoring.yaml
+      - firmware/esphome/packages/monitoring-wifi.yaml
+
+  espresso_remote:
+    url: https://github.com/martymcbro/espresso-audio-player
+    ref: main
+    files:
+      - firmware/esphome/packages/rotary-encoder-pullup.yaml
+      - firmware/esphome/packages/sendspin-addon-rotary-no-leds.yaml
+      #- firmware/esphome/packages/sendspin-addon-buttons.yaml
+      - firmware/esphome/packages/sendspin-addon-display-st7789.yaml
+      #- firmware/esphome/packages/sendspin-addon-oled-ssd1322.yaml
+
+  # # Debug/local development fallback:
+  # sendspin: !include packages/sendspin.yaml
+  # oled: !include packages/sendspin-addon-oled.yaml
+  # display: !include packages/sendspin-addon-display-st7789.yaml
+  # encoder: !include packages/rotary-encoder.yaml
+  # rotary: !include packages/sendspin-addon-rotary.yaml
+  # buttons: !include packages/sendspin-addon-buttons.yaml
+  # audio: !include packages/audio.yaml
+  # light: !include packages/light.yaml
+  # ir_receiver: !include packages/ir-receiver.yaml
+  # monitoring: !include packages/monitoring.yaml
+  # monitoring_wifi: !include packages/monitoring-wifi.yaml
+

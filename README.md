@@ -39,3 +39,26 @@ Option 2 (with extra buttons): [Adafruit ANO](https://www.berrybase.de/adafruit-
 
 
 Power socket: [USB-C socket](https://amzn.eu/d/00QkxuV9)
+
+### Pictures
+
+#### PCM5102A DAC + Color Display + Adafruit ANO
+
+<img width="3072" height="4080" alt="PXL_20261119_160845765" src="https://github.com/user-attachments/assets/669f7f71-92af-4f6d-9936-ae81b2abcde7" />
+
+<img width="3072" height="4080" alt="PXL_20261119_160854268" src="https://github.com/user-attachments/assets/60727918-d2e3-413e-a8ee-813b8768e680" />
+
+<img width="4080" height="3072" alt="PXL_20261119_160959135" src="https://github.com/user-attachments/assets/da7be28f-0a2a-4c26-9e59-d30232962f7c" />
+
+<img width="4080" height="3072" alt="PXL_20261119_161028957" src="https://github.com/user-attachments/assets/fc2fc7bf-4daf-4fe1-a61c-59a6b040fbaa" />
+
+
+#### ES9018K2M DAC + Color Display + EC11 Encoder
+
+<img width="3072" height="4080" alt="PXL_20261127_190501144" src="https://github.com/user-attachments/assets/bcbac3e0-a1f6-4437-bade-71c164cf1320" />
+
+#### OLED Display + EC11 Encoder
+
+<img width="4080" height="3072" alt="PXL_20261124_113208554" src="https://github.com/user-attachments/assets/3f155e83-91cb-4b3a-9d0d-1dd051607716" />
+
+

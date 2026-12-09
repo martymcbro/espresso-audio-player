@@ -53,6 +53,10 @@ Power socket: [USB-C socket](https://amzn.eu/d/00QkxuV9)
 
 #### PCM5102A DAC + Color Display + Adafruit ANO
 
+<img width="4080" height="3072" alt="PXL_20261209_162136995" src="https://github.com/user-attachments/assets/1dab7f7b-5699-48d3-9124-066f1b5ae03e" />
+
+<img width="4080" height="3072" alt="PXL_20261209_162032561" src="https://github.com/user-attachments/assets/1a3485f2-ae1c-4ebe-930c-0297a102de87" />
+
 <img width="3072" height="4080" alt="PXL_20261119_160845765" src="https://github.com/user-attachments/assets/669f7f71-92af-4f6d-9936-ae81b2abcde7" />
 
 <img width="3072" height="4080" alt="PXL_20261119_160854268" src="https://github.com/user-attachments/assets/60727918-d2e3-413e-a8ee-813b8768e680" />
@@ -62,7 +66,9 @@ Power socket: [USB-C socket](https://amzn.eu/d/00QkxuV9)
 <img width="4080" height="3072" alt="PXL_20261119_161028957" src="https://github.com/user-attachments/assets/fc2fc7bf-4daf-4fe1-a61c-59a6b040fbaa" />
 
 
-#### OLED Display + EC11 Encoder
+#### PCM5102A DAC + OLED Display + EC11 Encoder
+
+<img width="4080" height="3072" alt="PXL_20261209_162513802" src="https://github.com/user-attachments/assets/72e9b456-55d0-4684-b46c-e0ea6de906ec" />
 
 <img width="4080" height="3072" alt="PXL_20261124_113208554" src="https://github.com/user-attachments/assets/3f155e83-91cb-4b3a-9d0d-1dd051607716" />
 

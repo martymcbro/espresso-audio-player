@@ -42,6 +42,15 @@ Power socket: [USB-C socket](https://amzn.eu/d/00QkxuV9)
 
 ### Pictures
 
+#### ES9018K2M DAC + Color Display + EC11 Encoder
+
+<img width="4080" height="3072" alt="PXL_20261209_161300938" src="https://github.com/user-attachments/assets/c3bd693d-0157-4a23-adda-1d1de00ebbc5" />
+
+<img width="4080" height="3072" alt="PXL_20261209_161659835" src="https://github.com/user-attachments/assets/6425d8ef-98da-4f09-828e-89d09a8531ac" />
+
+<img width="3072" height="4080" alt="PXL_20261127_190501144" src="https://github.com/user-attachments/assets/bcbac3e0-a1f6-4437-bade-71c164cf1320" />
+
+
 #### PCM5102A DAC + Color Display + Adafruit ANO
 
 <img width="3072" height="4080" alt="PXL_20261119_160845765" src="https://github.com/user-attachments/assets/669f7f71-92af-4f6d-9936-ae81b2abcde7" />
@@ -52,10 +61,6 @@ Power socket: [USB-C socket](https://amzn.eu/d/00QkxuV9)
 
 <img width="4080" height="3072" alt="PXL_20261119_161028957" src="https://github.com/user-attachments/assets/fc2fc7bf-4daf-4fe1-a61c-59a6b040fbaa" />
 
-
-#### ES9018K2M DAC + Color Display + EC11 Encoder
-
-<img width="3072" height="4080" alt="PXL_20261127_190501144" src="https://github.com/user-attachments/assets/bcbac3e0-a1f6-4437-bade-71c164cf1320" />
 
 #### OLED Display + EC11 Encoder
 

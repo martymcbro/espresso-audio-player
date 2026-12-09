@@ -40,6 +40,10 @@ Option 2 (with extra buttons): [Adafruit ANO](https://www.berrybase.de/adafruit-
 
 Power socket: [USB-C socket](https://amzn.eu/d/00QkxuV9)
 
+### 3D printed case
+
+Find it on [printables](https://www.printables.com/model/1949012-espresso-one-audio-player-case)
+
 ### Pictures
 
 #### ES9018K2M DAC + Color Display + EC11 Encoder

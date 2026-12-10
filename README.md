@@ -10,39 +10,82 @@ The 3d printed case is based on the [Squeezeboxen Case V2](https://www.printable
 
 ## Espresso One
 
-### Shopping list
-
-ESP32: [ESP32S3 Module](https://de.aliexpress.com/item/1005010733300926.html)
-
-Carrier Board: [Expansion Board](https://de.aliexpress.com/item/1005008957932920.html)
-
-
-DAC:
-
-Option 1: [PCM5102A](https://de.aliexpress.com/item/1005005925091523.html)
-
-Option 2: [ES9018K2M](https://de.aliexpress.com/item/33006265083.html)
-
-
-Display:
-
-Option 1: [ST7789 Color](https://de.aliexpress.com/item/1005007098895718.html)
-
-Option 2: [SSD1322 OLED](https://de.aliexpress.com/item/1005011661045389.html)
-
-
-Encoder:
-
-Option 1: [EC11 encoder](https://amzn.eu/d/05QnKnXQ)
-
-Option 2 (with extra buttons): [Adafruit ANO](https://www.berrybase.de/adafruit-ano-rotary-encoder-breakout-gpio-anschluss-5-taster-2-encoder-2-com-pins-3-5v)
-
-
-Power socket: [USB-C socket](https://amzn.eu/d/00QkxuV9)
+![Espresso One logo](images/espresso-one/320x170/splash.png)
 
 ### 3D printed case
 
 Find it on [Printables](https://www.printables.com/model/1949012-espresso-one-audio-player-case)
+
+### Shopping list
+
+#### ESP32-S3
+| Part            | Source                                                       |
+| --------------- | ------------------------------------------------------------ |
+| ESP32-S3 Module | [Link](https://de.aliexpress.com/item/1005010733300926.html) |
+| Expansion Board | [Link](https://de.aliexpress.com/item/1005008957932920.html) |  
+
+#### DAC
+| Part                | Source                                                       |
+| ------------------- | ------------------------------------------------------------ |
+| Option 1: PCM5102A  | [Link](https://de.aliexpress.com/item/1005005925091523.html) |  
+| Option 2: ES9018K2M | [Link](https://de.aliexpress.com/item/33006265083.html)      |
+
+#### Display
+| Part                     | Source                                                       |
+| ------------------------ | ------------------------------------------------------------ |
+| Option 1: ST7789 (Color) | [Link](https://de.aliexpress.com/item/1005007098895718.html) |  
+| Option 2: SSD1322 (OLED) | [Link](https://de.aliexpress.com/item/1005011661045389.html) |
+
+#### Encoder
+| Part                   | Source                                                                                                                  |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Option 1: EC11 encoder | [Link](https://amzn.eu/d/05QnKnXQ)                                                                                      |
+| Option 2: Adafruit ANO | [Link](https://www.berrybase.de/adafruit-ano-rotary-encoder-breakout-gpio-anschluss-5-taster-2-encoder-2-com-pins-3-5v) |
+
+#### Power socket
+| Part         | Source                             |
+| ------------ | ---------------------------------- |
+| USB-C socket | [Link](https://amzn.eu/d/00QkxuV9) |  
+
+### Wiring
+
+See pin substitutions in espresso-one.yaml
+
+#### DAC
+| Function      | Pin    |
+| ------------- | ------ |
+| i2s_lrclk_pin | GPIO13 |
+| i2s_bclk_pin  | GPIO11 |
+| i2s_dout_pin  | GPIO12 |
+
+#### Display (all) 
+| Function          | Pin   |
+| ----------------- | ----- |
+| spi_clk_pin       | GPIO4 |  
+| spi_mosi_pin      | GPIO5 |
+| display_cs_pin    | GPIO8 |
+| display_dc_pin    | GPIO6 | 
+| display_reset_pin | GPIO7 | 
+
+#### Display (color display)
+| Function              | Pin   |
+| --------------------- | ----- |
+| display_backlight_pin | GPIO9 |  
+
+#### Rotary Encoder (EC11 or Adafruit ANO)
+| Function       | Pin    |
+| -------------- | ------ |
+| rotary_pin_a   | GPIO1  |
+| rotary_pin_b   | GPIO2  |
+| rotary_btn_pin | GPIO42 |
+
+#### Buttons (Adafruit ANO)
+| Function    | Pin    |
+| ----------- | ------ |
+| button_sw_2 | GPIO41 |  
+| button_sw_3 | GPIO40 |
+| button_sw_4 | GPIO39 |
+| button_sw_5 | GPIO38 |
 
 ### Pictures
 

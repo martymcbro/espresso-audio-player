@@ -12,9 +12,13 @@ The 3d printed case is based on the [Squeezeboxen Case V2](https://www.printable
 
 ![Espresso One logo](images/espresso-one/320x170/splash.png)
 
-### 3D printed case
+### 3D print files
 
-Find it on [Printables](https://www.printables.com/model/1949012-espresso-one-audio-player-case)
+| Part           | Source                                                                          |
+| -------------- | --------------------------------------------------------------------------------|
+| Case           | [Link](https://www.printables.com/model/1949012-espresso-one-audio-player-case) |
+| Encoder Knob 1 | [Link](https://makerworld.com/de/models/1797438-rotary-encoder-knob)            |
+| Encoder Knob 2 | [Link](https://www.printables.com/model/843395-large-encoder-knob)              |
 
 ### Shopping list
 

@@ -32,16 +32,12 @@ substitutions:
   i2s_bclk_pin: GPIO11
   i2s_dout_pin: GPIO12
 
-  # Onboard RGB LED
-  rgb_led_pin: GPIO48
-  num_leds: 1
-
   # SPI pins (for display)
   spi_clk_pin: GPIO4
   spi_mosi_pin: GPIO5
   #spi_miso_pin: GPIO13
 
-  # Display control pins (all displays)
+  # Display pins (all displays)
   display_cs_pin: GPIO8
   display_dc_pin: GPIO6
   display_reset_pin: GPIO7
@@ -58,6 +54,10 @@ substitutions:
   button_sw_3: GPIO40
   button_sw_4: GPIO39
   button_sw_5: GPIO38
+
+  # Onboard RGB LED (internal)
+  rgb_led_pin: GPIO48
+  num_leds: 1
 
   # IR Receiver (for future use)
   # ir_rx_pin: GPIO10

@@ -2,17 +2,17 @@
 # Four button inputs to control basic player actions: vol up / down, prev / next track
 # ====================================================================================
 # Requires substitutions:
-#   - button_btn_1
-#   - button_btn_2
-#   - button_btn_3
-#   - button_btn_4
+#   - button_sw_2
+#   - button_sw_3
+#   - button_sw_4
+#   - button_sw_5
 # ====================================================================================
 
 binary_sensor:
 
   - platform: gpio
     pin:
-      number: ${button_btn_2}
+      number: ${button_sw_3}
       mode: INPUT_PULLUP
       inverted: true
     id: next_button
@@ -23,7 +23,7 @@ binary_sensor:
 
   - platform: gpio
     pin:
-      number: ${button_btn_4}
+      number: ${button_sw_5}
       mode: INPUT_PULLUP
       inverted: true
     id: prev_button
@@ -34,7 +34,7 @@ binary_sensor:
 
   - platform: gpio
     pin:
-      number: ${button_btn_3}
+      number: ${button_sw_4}
       mode: INPUT_PULLUP
       inverted: true
     id: vol_up_button
@@ -50,7 +50,7 @@ binary_sensor:
 
   - platform: gpio
     pin:
-      number: ${button_btn_1}
+      number: ${button_sw_2}
       mode: INPUT_PULLUP
       inverted: true
     id: vol_down_button

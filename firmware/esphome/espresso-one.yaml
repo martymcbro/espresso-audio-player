@@ -19,19 +19,20 @@ substitutions:
   
   # Bits per sample for I2S DAC
   # PCM201A: 16bit
-  # ES9018K2M: 32bit
   bits_per_sample: 16bit
+  # ES9018K2M: 32bit
+  #bits_per_sample: 32bit
   
   # Home Assistant weather entity for weather on ST7789 color display
   ha_weather_entity: weather.forecast_home
 
   # ===== Board-Specific Pinouts =====
-  # I2S audio pins
+  # I2S audio pins (DAC)
   i2s_lrclk_pin: GPIO13
   i2s_bclk_pin: GPIO11
   i2s_dout_pin: GPIO12
 
-  # RGB LED
+  # Onboard RGB LED
   rgb_led_pin: GPIO48
   num_leds: 1
 
@@ -40,25 +41,26 @@ substitutions:
   spi_mosi_pin: GPIO5
   #spi_miso_pin: GPIO13
 
-  # IR Receiver
-  ir_rx_pin: GPIO10
-
-  # Display control pins
+  # Display control pins (all displays)
   display_cs_pin: GPIO8
   display_dc_pin: GPIO6
   display_reset_pin: GPIO7
+  # Backlight pin (color display only)
   display_backlight_pin: GPIO9
 
-  # Rotary Encoder
+  # Rotary Encoder (EC11 or Adafruit ANO)
   rotary_pin_a: GPIO1
   rotary_pin_b: GPIO2
   rotary_btn_pin: GPIO42
 
-  # Buttons
-  button_btn_1: GPIO41
-  button_btn_2: GPIO40
-  button_btn_3: GPIO39
-  button_btn_4: GPIO38
+  # Buttons (Adafruit ANO)
+  button_sw_2: GPIO41
+  button_sw_3: GPIO40
+  button_sw_4: GPIO39
+  button_sw_5: GPIO38
+
+  # IR Receiver (for future use)
+  # ir_rx_pin: GPIO10
 
 esphome:
   name: ${name}

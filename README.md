@@ -49,7 +49,7 @@ Find it on [Printables](https://www.printables.com/model/1949012-espresso-one-au
 
 ### Wiring
 
-See pin substitutions in espresso-one.yaml
+See pin substitutions in [espresso-one.yaml](firmware/esphome/espresso-one.yaml)
 
 #### DAC
 | Function      | Pin    |

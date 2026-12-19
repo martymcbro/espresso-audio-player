@@ -139,6 +139,12 @@ packages:
       - firmware/esphome/packages/monitoring.yaml
       - firmware/esphome/packages/monitoring-wifi.yaml
 
+  sendspin_zero_remote:
+    url: https://github.com/martymcbro/SendspinZero
+    ref: main
+    files:
+      - packages/sendspin-addon-display-st7789.yaml
+
   espresso_remote:
     url: https://github.com/martymcbro/espresso-audio-player
     ref: main
@@ -146,7 +152,6 @@ packages:
       - firmware/esphome/packages/rotary-encoder-pullup.yaml
       - firmware/esphome/packages/sendspin-addon-rotary-no-leds.yaml
       #- firmware/esphome/packages/sendspin-addon-buttons.yaml
-      - firmware/esphome/packages/sendspin-addon-display-st7789.yaml
       #- firmware/esphome/packages/sendspin-addon-oled-ssd1322.yaml
 
   # # Debug/local development fallback:

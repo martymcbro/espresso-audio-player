@@ -17,14 +17,13 @@ substitutions:
   friendly_name: Espresso One
   task_stack_in_psram: "true"
   
-  # Bits per sample for I2S DAC
-  # PCM201A: 16bit
-  bits_per_sample: 16bit
-  # ES9018K2M: 32bit
-  #bits_per_sample: 32bit
+  bits_per_sample: 16bit         # Bits per sample for I2S DAC: 16bit for PCM201A, 32bit for ES9018K2M
+  enable_color_display: "true"   # Display type: true for ST7789 display, false for SSD1322 OLED
+  enable_rotary_encoder: "true"  # Rotary encoder: true = enabled, false = disabled
+  enable_extra_buttons: "false"  # Extra buttons (e.g. Adafruit ANO): true = enabled, false = disabled
   
   # Home Assistant weather entity for weather on ST7789 color display
-  ha_weather_entity: weather.forecast_home
+  ha_weather_entity: weather.forecast_home  
 
   # ===== Board-Specific Pinouts =====
   # I2S audio pins (DAC)
@@ -143,16 +142,16 @@ packages:
     url: https://github.com/martymcbro/SendspinZero
     ref: main
     files:
-      - packages/sendspin-addon-display-st7789.yaml
+      - packages/${ 'sendspin-addon-display-st7789' if enable_color_display|string|lower == 'true' else 'empty' }.yaml
 
   espresso_remote:
     url: https://github.com/martymcbro/espresso-audio-player
     ref: main
     files:
-      - firmware/esphome/packages/rotary-encoder-pullup.yaml
-      - firmware/esphome/packages/sendspin-addon-rotary-no-leds.yaml
-      #- firmware/esphome/packages/sendspin-addon-buttons.yaml
-      #- firmware/esphome/packages/sendspin-addon-oled-ssd1322.yaml
+      - firmware/esphome/packages/${ 'rotary-encoder-pullup' if enable_rotary_encoder|string|lower == 'true' else 'empty' }.yaml
+      - firmware/esphome/packages/${ 'sendspin-addon-rotary-no-leds' if enable_rotary_encoder|string|lower == 'true' else 'empty' }.yaml
+      - firmware/esphome/packages/${ 'sendspin-addon-buttons' if enable_extra_buttons|string|lower == 'true' else 'empty' }.yaml
+      - firmware/esphome/packages/${ 'sendspin-addon-oled-ssd1322' if enable_color_display|string|lower == 'false' else 'empty' }.yaml
 
   # # Debug/local development fallback:
   # sendspin: !include packages/sendspin.yaml

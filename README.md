@@ -17,7 +17,7 @@ The 3d printed case is based on the [Squeezeboxen Case V2](https://www.printable
 | Part                        | Source                                                                          |
 | --------------------------- | --------------------------------------------------------------------------------|
 | Case                        | [Link](https://www.printables.com/model/1949012-espresso-one-audio-player-case) |
-| Encoder Knob 1 (parametric) | [Link](https://knobforge.org/?s=spiral&ho=spline&mk=none&d=40&rs=1&n=24)        |
+| Encoder Knob 1 (parametric) | [Link](https://knobforge.org/?s=spiral&mk=none&d=35&h=15&sd=5.9&hd=14&rs=1&n=24)|
 | Encoder Knob 2              | [Link](https://makerworld.com/de/models/1797438-rotary-encoder-knob)            |
 | Encoder Knob 3              | [Link](https://www.printables.com/model/843395-large-encoder-knob)              |
 
